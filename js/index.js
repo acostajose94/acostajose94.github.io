@@ -218,18 +218,35 @@ function initializeDesignHint(switcher) {
 function initializeProjectPreviews() {
   var cards = document.querySelectorAll('[onclick^="openProjectModal"]');
   if (!cards.length) return;
-  if (!document.getElementById('projectModal')) {
-    var modal = document.createElement('div');
-    modal.id = 'projectModal';
-    modal.className = 'hidden';
-    modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-modal', 'true');
-    modal.setAttribute('aria-label', 'Vista previa del proyecto');
-    modal.tabIndex = -1;
-    modal.innerHTML = '<div><button type="button" class="modal-close" aria-label="Cerrar vista previa">&times;</button><img id="modalImage" alt=""></div>';
-    modal.querySelector('button').addEventListener('click', closeProjectModal);
-    document.body.appendChild(modal);
-  }
+  var modal = document.createElement('div');
+  modal.id = 'projectModal';
+  modal.className = 'hidden';
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.innerHTML = `<div>
+    <div class="preview-toolbar">
+      <strong></strong>
+      <button type="button" aria-label="Reducir zoom" data-zoom="-25">−</button>
+      <output aria-label="Zoom"></output>
+      <button type="button" aria-label="Aumentar zoom" data-zoom="25">+</button>
+      <button type="button" aria-label="Ajustar al ancho" title="Ajustar al ancho" data-zoom="0"><i class="fas fa-expand" aria-hidden="true"></i></button>
+      <button type="button" class="modal-close" aria-label="Cerrar vista previa">&times;</button>
+    </div>
+    <div class="preview-scroll" tabindex="0" role="region" aria-label="Captura desplazable"><img id="modalImage" alt=""></div>
+  </div>`;
+  document.body.appendChild(modal);
+  modal.querySelectorAll('[data-zoom]').forEach(function (control) {
+    control.addEventListener('click', function () { zoomPreview(modal, Number(control.dataset.zoom)); });
+  });
+  modal.addEventListener('keydown', function (event) {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (['+', '=', '-', '0'].includes(event.key)) {
+      event.preventDefault();
+      zoomPreview(modal, event.key === '0' ? 0 : event.key === '-' ? -25 : 25);
+    }
+  });
+  modal.querySelector('img').addEventListener('click', function (event) { zoomPreview(modal, 0, event); });
+  modal.querySelector('.modal-close').addEventListener('click', closeProjectModal);
   cards.forEach(function (card) {
     var image = card.querySelector('img');
     if (!image) return;
@@ -240,7 +257,7 @@ function initializeProjectPreviews() {
     button.innerHTML = '<i class="fas fa-expand" aria-hidden="true"></i> Ampliar captura';
     button.setAttribute('aria-label', 'Ampliar captura de ' + image.alt);
     var preview = image.dataset.preview || image.currentSrc || image.src;
-    button.addEventListener('click', function () { openProjectModal(preview, image.alt); });
+    button.addEventListener('click', function () { openProjectModal(preview, image.alt, button); });
     card.appendChild(button);
     image.style.cursor = 'zoom-in';
     image.addEventListener('click', function () { openProjectModal(preview, image.alt, button); });
@@ -302,6 +319,25 @@ function toggleMobileMenu() {
   if (menu) setMobileMenu(!menu.classList.contains('flex'));
 }
 
+function zoomPreview(modal, step, point) {
+  var viewport = modal.querySelector('.preview-scroll');
+  var image = viewport.querySelector('img');
+  var zoom = parseFloat(image.style.width) || 100;
+  var next = step ? Math.max(50, Math.min(400, zoom + step)) : 100;
+  if (point && zoom <= 100) next = 200;
+  // Keep the clicked detail or the center of the visible area in view.
+  var bounds = image.getBoundingClientRect();
+  var x = point ? point.clientX - bounds.left : viewport.scrollLeft + viewport.clientWidth / 2;
+  var y = point ? point.clientY - bounds.top : viewport.scrollTop + viewport.clientHeight / 2;
+  image.style.width = next + '%';
+  image.style.cursor = next > 100 ? 'zoom-out' : 'zoom-in';
+  viewport.scrollLeft = step || point ? x * next / zoom - viewport.clientWidth / 2 : 0;
+  viewport.scrollTop = step || point ? y * next / zoom - viewport.clientHeight / 2 : 0;
+  modal.querySelector('output').value = next + '%';
+  modal.querySelector('[data-zoom="-25"]').disabled = next === 50;
+  modal.querySelector('[data-zoom="25"]').disabled = next === 400;
+}
+
 function openProjectModal(src, title, returnFocus) {
   var modal = document.getElementById('projectModal');
   if (!modal) return;
@@ -309,9 +345,11 @@ function openProjectModal(src, title, returnFocus) {
   var image = modal.querySelector('img');
   image.src = src;
   image.alt = title;
+  modal.querySelector('strong').textContent = title;
   modal.setAttribute('aria-label', 'Vista previa: ' + title);
   modal.classList.replace('hidden', 'flex');
-  modal.querySelector('button').focus({ preventScroll: true });
+  zoomPreview(modal, 0);
+  modal.querySelector('.modal-close').focus({ preventScroll: true });
   syncOverlayState();
 }
 

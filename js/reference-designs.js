@@ -165,7 +165,6 @@ function initializeContrastCursor() {
     cursor.className = 'puntero cursor';
     if (!(target instanceof Element)) return;
     var menuOpen = document.body.classList.contains('menu-is-open');
-    var modalOpen = !!document.querySelector('#projectModal.flex');
     var control = target.closest('a, button, .reference-project-card, .swiper-button-next, .swiper-button-prev, .swiper-pagination-bullet');
     var onYellow = target.closest('footer, #mobileMenu > div, .reference-header-black, .reference-project-card, .reference-app-card, .reference-stats');
     // The source header keeps a black cursor even over its transparent region.
@@ -173,7 +172,7 @@ function initializeContrastCursor() {
     if (control) {
       cursor.classList.add('cursor--scale', 'cursor--plus');
       if (control.closest('.header__square')) { cursor.classList.remove('cursor--contrast'); cursor.classList.add('cursor--yellow'); }
-      if (control.matches('.menu-toggle') && menuOpen || control.matches('.modal-close')) {
+      if (control.matches('.menu-toggle') && menuOpen) {
         cursor.classList.remove('cursor--plus'); cursor.classList.add('cursor--close');
       }
       if (control.matches('.swiper-button-prev, .swiper-button-next')) {
@@ -183,13 +182,13 @@ function initializeContrastCursor() {
     } else if (target.closest('.reference-slider-active')) {
       cursor.classList.add('cursor--scale', 'cursor--drag');
     }
-    if (menuOpen && target.id === 'mobileMenu' || modalOpen && target.id === 'projectModal') {
+    if (menuOpen && target.id === 'mobileMenu') {
       cursor.classList.add('cursor--scale', 'cursor--close', 'cursor--yellow');
     }
     if (target.closest('input, textarea, select')) cursor.classList.add('cursor--input');
   }
   function refresh() {
-    var enabled = fine.matches && document.documentElement.dataset.design === 'contrast' && hasPointer;
+    var enabled = fine.matches && document.documentElement.dataset.design === 'contrast' && hasPointer && !document.querySelector('#projectModal.flex');
     document.documentElement.classList.toggle('contrast-cursor-ready', enabled);
     var radius = window.innerWidth <= 1200 ? 22.5 : 24;
     cursor.style.left = lastX - radius + 'px';
@@ -365,7 +364,10 @@ function initializeReferenceSliders() {
     controls.className = 'reference-slider-controls';
     controls.setAttribute('role', 'group');
     controls.setAttribute('aria-label', 'Controles de especialidades');
-    controls.innerHTML = '<span class="reference-slider-status" role="status" aria-live="polite" aria-atomic="true"></span><button type="button" aria-label="Anterior" aria-controls="' + gallery.id + '">←</button><button type="button" aria-label="Siguiente" aria-controls="' + gallery.id + '">→</button>';
+    controls.innerHTML = `<button type="button" aria-label="Anterior" aria-controls="${gallery.id}"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
+      <span class="reference-slider-progress" aria-hidden="true"></span>
+      <span class="reference-slider-status" role="status" aria-atomic="true"></span>
+      <button type="button" aria-label="Siguiente" aria-controls="${gallery.id}"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>`;
     gallery.after(controls);
     var buttons = controls.querySelectorAll('button');
     buttons[0].addEventListener('click', function () { if (instance) instance.slidePrev(); });
@@ -378,7 +380,9 @@ function initializeReferenceSliders() {
       else instance.slideNext();
     });
     function sync(swiper) {
-      controls.querySelector('.reference-slider-status').textContent = (swiper.realIndex % cards.length + 1) + ' de ' + cards.length;
+      var current = swiper.realIndex % cards.length + 1;
+      controls.querySelector('.reference-slider-status').textContent = current + ' de ' + cards.length;
+      controls.style.setProperty('--progress', current / cards.length);
       // Preview cards remain visible, but only the fully readable active card
       // exposes its links to keyboard/screen-reader navigation.
       swiper.slides.forEach(function (card) {

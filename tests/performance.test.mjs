@@ -45,6 +45,21 @@ test('image cards have native lazy loading, responsive sizes and separate previe
   assert.match(html, /data-poster="img\/optimized\/coding-poster.webp"/);
 });
 
+test('home and portfolio list the same Google Play apps with local icons', async () => {
+  const catalogs = [];
+  for (const page of ['index.html', 'portafolio/index.html']) {
+    const html = await read(page);
+    const apps = [...html.matchAll(/href="https:\/\/play\.google\.com\/store\/apps\/details\?id=([^"]+)"/g)].map(match => match[1]);
+    const icons = [...html.matchAll(/src="([^"]*img\/apps\/[^"]+\.webp)"/g)].map(match => match[1]);
+    assert.equal(new Set(apps).size, apps.length);
+    assert.equal(icons.length, apps.length);
+    for (const icon of icons) await access(path.resolve(root, path.dirname(page), icon));
+    catalogs.push(apps);
+  }
+  assert.ok(catalogs[0].length >= 5);
+  assert.deepEqual(catalogs[0], catalogs[1]);
+});
+
 test('generated thumbnails fit their declared dimensions and size budgets', async () => {
   for (const name of ['web-development-project', 'corporate-project', 'institutional-project']) {
     for (const width of [480, 800, 1200]) {

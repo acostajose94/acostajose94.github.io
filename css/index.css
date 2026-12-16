@@ -45,16 +45,35 @@ button:disabled { cursor: wait; }
 .swiper .swiper-pagination-bullet { display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; margin: 0 !important; border: 0; background: transparent; opacity: 1; vertical-align: middle; }
 .swiper-pagination-bullet::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--ui-muted); opacity: .45; }
 .swiper-pagination-bullet-active::before { background: var(--ui-accent); opacity: 1; }
+.appsSwiper .swiper-pagination { display: flex; justify-content: center; }
+.appsSwiper .swiper-pagination-bullet { flex: 0 1 32px; }
+.reference-app-card > .p-6 { display: flex; flex-direction: column; height: 100%; }
+.reference-app-card .p-6 > p { flex-grow: 1; }
+.reference-app-card .p-6 > a { font-weight: 600; text-underline-offset: 4px; }
+.reference-app-card .p-6 > a:hover { text-decoration: underline; }
 .swiper-pagination-lock, .swiper-button-lock { display: none !important; }
 .swiper:not(.swiper-initialized) > .swiper-wrapper { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; }
 .swiper:not(.swiper-initialized) > :is(.swiper-button-next, .swiper-button-prev, .swiper-pagination) { display: none; }
 
 #projectModal.hidden, #mobileMenu.hidden { display: none; }
 #projectModal.flex, #mobileMenu.flex { display: flex; }
-#projectModal { position: fixed; z-index: 1000; inset: 0; padding: 64px 24px 24px; align-items: center; justify-content: center; background: rgba(2, 6, 23, .94); }
-#projectModal > div { width: fit-content; max-width: 1280px; max-height: 100%; padding: 0; }
-#projectModal img { display: block; max-width: 100%; max-height: calc(100dvh - 112px); object-fit: contain; }
-#projectModal .modal-close { position: fixed; top: 16px; right: 20px; width: 44px; height: 44px; color: #fff; background: #1e293b; border: 1px solid #64748b; border-radius: 50%; font-size: 28px; line-height: 1; }
+#projectModal { position: fixed; z-index: 1000; inset: 0; padding: clamp(8px, 3vmin, 32px); justify-content: center; background: #020617e8; }
+#projectModal > div { display: flex; flex-direction: column; width: min(100%, 1440px); overflow: hidden; color: #fff; background: #111b29; border: 1px solid #405169; border-radius: 12px; }
+.preview-toolbar { display: flex; align-items: center; gap: 4px; padding: 6px; }
+.preview-toolbar strong { flex: 1; padding-left: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.preview-toolbar output { min-width: 5ch; text-align: center; font: 500 14px 'IBM Plex Mono', monospace; }
+.preview-toolbar button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 8px; font-size: 24px; line-height: 1; }
+.preview-toolbar button i { font-size: 18px; }
+.preview-toolbar button:hover:not(:disabled) { background: #354861; }
+.preview-toolbar button:disabled { cursor: default; opacity: .4; }
+.preview-toolbar .modal-close { margin-left: 8px; background: #25354b; }
+.preview-scroll { flex: 1; overflow: auto; overscroll-behavior: contain; overflow-anchor: none; }
+#projectModal img { display: block; width: 100%; max-width: none; height: auto; margin-inline: auto; }
+#projectModal :focus-visible { outline-color: #8ddcff; outline-offset: -3px; }
+@media (max-width: 540px) {
+  .preview-toolbar { justify-content: space-between; }
+  .preview-toolbar strong { display: none; }
+}
 .project-preview { position: relative; display: flex; align-items: center; gap: 8px; margin: 0 24px 24px; padding: 10px 14px; color: var(--ui-accent); border: 1px solid var(--ui-border); border-radius: 6px; font-size: 14px; }
 
 .toast-notification { position: fixed; z-index: 1100; top: calc(var(--header-height) + 16px); right: 16px; max-width: calc(100vw - 32px); padding: 16px 20px; color: #fff; border-radius: 8px; box-shadow: 0 4px 20px #0003; }
@@ -70,5 +89,5 @@ button:disabled { cursor: wait; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; }
 }

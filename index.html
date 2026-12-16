@@ -10,7 +10,7 @@
   <meta name="description" content="Ingeniero de Sistemas titulado con más de 5 años de experiencia en proyectos de tecnología de la información">
   <!-- site:head -->
   <script>!function(){var o="original";try{"classic"===(o=localStorage.getItem("ja-design")||o)&&(o="original"),"atelier"===o&&(o="contrast")}catch(o){}o=["original","network","contrast","campus"].includes(o)?o:"original",document.documentElement.dataset.design=o;({original:["space-grotesk-latin-wght-normal.woff2","ibm-plex-mono-latin-400-normal.woff2"],network:["lato-latin-400-normal.woff2"],campus:["roboto-latin-wght-normal.woff2","source-serif-4-latin-wght-normal.woff2"]}[o]||[]).forEach(function(o){var n=document.createElement("link");n.rel="preload",n.as="font",n.type="font/woff2",n.crossOrigin="anonymous",n.href="/fonts/local/"+o,document.head.appendChild(n)})}();</script>
-  <link rel="stylesheet" href="css/site.min.css?v=df97d2f89ac3">
+  <link rel="stylesheet" href="css/site.min.css?v=48ee42bf7738">
   <!-- /site:head -->
 </head>
 <body class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white min-h-screen">
@@ -91,7 +91,16 @@
             <figure><img src="img/brand/technology-core.svg" alt="Ilustración de una arquitectura de datos conectada" width="600" height="600" loading="lazy"></figure>
           </article>
         </div>
-        <div class="campus-slider-controls" role="group" aria-label="Controles de la presentación"><button type="button" data-campus-prev aria-label="Diapositiva anterior">←</button><button type="button" data-campus-next aria-label="Diapositiva siguiente">→</button><div class="campus-slider-dots"><button type="button" data-campus-goto="0" aria-label="Mostrar perfil profesional" aria-current="true"></button><button type="button" data-campus-goto="1" aria-label="Mostrar desarrollo web"></button><button type="button" data-campus-goto="2" aria-label="Mostrar datos y sistemas"></button></div><span class="campus-slider-status" aria-live="polite" aria-atomic="true">1 de 3</span></div>
+        <div class="campus-slider-controls" role="group" aria-label="Controles de la presentación">
+          <button type="button" data-campus-prev aria-label="Diapositiva anterior"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
+          <div class="campus-slider-dots">
+            <button type="button" data-campus-goto="0" aria-label="Mostrar perfil profesional" aria-current="true"></button>
+            <button type="button" data-campus-goto="1" aria-label="Mostrar desarrollo web"></button>
+            <button type="button" data-campus-goto="2" aria-label="Mostrar datos y sistemas"></button>
+          </div>
+          <span class="campus-slider-status" aria-live="polite" aria-atomic="true">1 de 3</span>
+          <button type="button" data-campus-next aria-label="Diapositiva siguiente"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+        </div>
       </div>
       <div class="network-canvas-layer" aria-hidden="true"><canvas class="network-canvas network-canvas--cache"></canvas><canvas class="network-canvas network-canvas--main"></canvas></div>
       <div class="contrast-video-layer" aria-hidden="true">
@@ -578,12 +587,43 @@
         <div class="swiper appsSwiper">
           <div class="swiper-wrapper">
             <div class="swiper-slide">
+              <div class="group relative bg-slate-900/50 border border-white/10 rounded-2xl overflow-hidden">
+                <div class="relative p-6">
+                  <img class="w-16 mx-auto mb-4 rounded-2xl" src="img/apps/hablapago.webp" width="64" height="64" loading="lazy" alt="">
+                  <h3 class="text-xl font-semibold mb-3">HablaPago</h3>
+                  <p class="text-slate-400 mb-4 text-sm">Anuncia en voz alta el nombre, el monto y el código de los pagos recibidos por Yape, Plin o SIP.</p>
+                  <div class="flex flex-wrap gap-2 mb-4"><span class="px-3 py-1 bg-purple-500/10 rounded-full text-sm">Android</span><span class="px-3 py-1 bg-purple-500/10 rounded-full text-sm">Pagos</span></div>
+                  <a href="https://play.google.com/store/apps/details?id=io.github.codingwithlove.hablapago" target="_blank" class="text-purple-400 text-sm">Play Store <i class="fa-solid fa-external-link-alt"></i></a>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="group relative bg-slate-900/50 border border-white/10 rounded-2xl overflow-hidden">
+                <div class="relative p-6">
+                  <img class="w-16 mx-auto mb-4 rounded-2xl" src="img/apps/charadas.webp" width="64" height="64" loading="lazy" alt="">
+                  <h3 class="text-xl font-semibold mb-3">Charadas y Mímica</h3>
+                  <p class="text-slate-400 mb-4 text-sm">Adivina la palabra con las pistas de tu equipo. Juega sin conexión y crea tus propias tarjetas.</p>
+                  <div class="flex flex-wrap gap-2 mb-4"><span class="px-3 py-1 bg-purple-500/10 rounded-full text-sm">Android</span><span class="px-3 py-1 bg-purple-500/10 rounded-full text-sm">Juego</span></div>
+                  <a href="https://play.google.com/store/apps/details?id=com.codingwithlove.charadas" target="_blank" class="text-purple-400 text-sm">Play Store <i class="fa-solid fa-external-link-alt"></i></a>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="group relative bg-slate-900/50 border border-white/10 rounded-2xl overflow-hidden">
+                <div class="relative p-6">
+                  <img class="w-16 mx-auto mb-4 rounded-2xl" src="img/apps/hablapago-lite.webp" width="64" height="64" loading="lazy" alt="">
+                  <h3 class="text-xl font-semibold mb-3">HablaPago Lite</h3>
+                  <p class="text-slate-400 mb-4 text-sm">Escucha los avisos de pago sin abrir la aplicación y consulta los últimos diez cobros en tu teléfono.</p>
+                  <div class="flex flex-wrap gap-2 mb-4"><span class="px-3 py-1 bg-purple-500/10 rounded-full text-sm">Android</span><span class="px-3 py-1 bg-purple-500/10 rounded-full text-sm">Pagos</span></div>
+                  <a href="https://play.google.com/store/apps/details?id=com.hablapago.lite" target="_blank" class="text-purple-400 text-sm">Play Store <i class="fa-solid fa-external-link-alt"></i></a>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
               <div class="group relative bg-slate-900/50 backdrop-blur-sm border border-white/10 rounded-2xl overflow-hidden hover:border-purple-400/50 transition-all duration-300 h-full">
                 <div class="absolute -inset-0.5 bg-gradient-to-r from-purple-500 to-blue-500 rounded-2xl opacity-0 group-hover:opacity-20 blur transition-all duration-300"></div>
                 <div class="relative p-6">
-                  <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-purple-400">
-                    <i class="fa-brands fa-android text-2xl"></i>
-                  </div>
+                  <img class="w-16 mx-auto mb-4 rounded-2xl" src="img/apps/sudoku.webp" width="64" height="64" loading="lazy" alt="">
                   <h3 class="text-xl font-semibold mb-3 group-hover:text-purple-400 transition-colors">Sudoku Pro</h3>
                   <p class="text-slate-400 mb-4 text-sm">Aplicación Android de Sudoku con múltiples niveles de dificultad y estadísticas.</p>
                   <div class="flex flex-wrap gap-2 mb-4">
@@ -598,11 +638,9 @@
               <div class="group relative bg-slate-900/50 backdrop-blur-sm border border-white/10 rounded-2xl overflow-hidden hover:border-purple-400/50 transition-all duration-300 h-full">
                 <div class="absolute -inset-0.5 bg-gradient-to-r from-purple-500 to-blue-500 rounded-2xl opacity-0 group-hover:opacity-20 blur transition-all duration-300"></div>
                 <div class="relative p-6">
-                  <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-purple-400">
-                    <i class="fa-brands fa-android text-2xl"></i>
-                  </div>
-                  <h3 class="text-xl font-semibold mb-3 group-hover:text-purple-400 transition-colors">Sueno Dulce Bebé</h3>
-                  <p class="text-slate-400 mb-4 text-sm">Aplicación para padres con el sueño de sus bebés. Seguimiento y consejos personalizados.</p>
+                  <img class="w-16 mx-auto mb-4 rounded-2xl" src="img/apps/sueno-dulce-bebe.webp" width="64" height="64" loading="lazy" alt="">
+                  <h3 class="text-xl font-semibold mb-3 group-hover:text-purple-400 transition-colors">Sueño Dulce Bebé</h3>
+                  <p class="text-slate-400 mb-4 text-sm">Canciones de cuna, ruido blanco y sonidos de la naturaleza para acompañar el descanso de tu bebé.</p>
                   <div class="flex flex-wrap gap-2 mb-4">
                     <span class="px-3 py-1 bg-purple-500/10 border border-purple-400/20 rounded-full text-sm text-purple-300">Android</span>
                     <span class="px-3 py-1 bg-purple-500/10 border border-purple-400/20 rounded-full text-sm text-purple-300">Java</span>
@@ -619,10 +657,10 @@
                     <i class="fas fa-heart text-2xl"></i>
                   </div>
                   <h3 class="text-xl font-semibold mb-3 group-hover:text-purple-400 transition-colors">Coding With Love</h3>
-                  <p class="text-slate-400 mb-4 text-sm">Sitio web sobre programación, tutoriales y recursos para desarrolladores.</p>
+                  <p class="text-slate-400 mb-4 text-sm">Catálogo de aplicaciones y juegos Android publicados y en desarrollo.</p>
                   <div class="flex flex-wrap gap-2 mb-4">
                     <span class="px-3 py-1 bg-purple-500/10 border border-purple-400/20 rounded-full text-sm text-purple-300">Web</span>
-                    <span class="px-3 py-1 bg-purple-500/10 border border-purple-400/20 rounded-full text-sm text-purple-300">Blog</span>
+                    <span class="px-3 py-1 bg-purple-500/10 border border-purple-400/20 rounded-full text-sm text-purple-300">Android</span>
                   </div>
                   <a href="https://coding-with-love.github.io/" target="_blank" class="text-purple-400 hover:text-purple-300 text-sm">Visitar <i class="fa-solid fa-external-link-alt"></i></a>
                 </div>
@@ -925,14 +963,6 @@
     </section>
   </main>
 
-  <!-- Modal -->
-  <div class="hidden fixed inset-0 z-50 bg-black/90 items-center justify-center" id="projectModal" role="dialog" aria-modal="true" aria-label="Vista previa del proyecto" tabindex="-1">
-    <div class="relative max-w-7xl max-h-screen p-4">
-      <button class="modal-close" onclick="closeProjectModal()" aria-label="Cerrar vista previa">&times;</button>
-      <img id="modalImage" alt="" class="max-w-full max-h-[90vh] object-contain">
-    </div>
-  </div>
-
   <!-- Footer -->
   <footer class="relative border-t border-white/10 py-8">
     <div class="max-w-7xl mx-auto px-6 text-center text-slate-400">
@@ -942,7 +972,7 @@
 
   <!-- site:scripts -->
   <script defer src="js/carousel.min.js?v=ed5b41adda95"></script>
-  <script defer src="js/site.min.js?v=cdb253a7ab3a"></script>
+  <script defer src="js/site.min.js?v=eceee4210fce"></script>
   <!-- /site:scripts -->
 </body>
 </html>
